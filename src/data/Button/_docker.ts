@@ -14,6 +14,7 @@ async function downloadImage(docker: Docker) {
       const imageRes = await new Promise((resolve, reject) => {
         docker.pull(
           DockerTemp.IMAGE_NAME,
+          { platform: 'linux/amd64' },
           (pullError: any, pullStream: any) => {
             if (pullError) {
               reject(pullError);
